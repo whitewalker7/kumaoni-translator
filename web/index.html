@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243f39">
+  <title>Kumaoni translator · पहाड़ की बोली</title>
+  <meta name="description" content="Speak or type a line in Hindi or English and try its Almora Kumaoni translation.">
+  <link rel="canonical" href="__PUBLIC_BASE__">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kumaoni translator · पहाड़ की बोली">
+  <meta property="og:description" content="Speak or type in Hindi or English. Read the Kumaoni translation and hear it aloud.">
+  <meta property="og:url" content="__PUBLIC_BASE__">
+  <meta property="og:image" content="__PUBLIC_BASE__share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kumaoni translator against a view of the Himalayas from Kausani.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="__PUBLIC_BASE__share-card.jpg">
+  <meta name="twitter:image:alt" content="Kumaoni translator against a view of the Himalayas from Kausani.">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css?v=public2">
+  <script src="./app.js?v=public3" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="brand"><span class="mark" aria-hidden="true">क</span><span lang="hi">पहाड़ की बोली</span></span>
+    <button class="share" id="share" type="button">Share</button>
+    <span role="status" id="share-status" class="sr-only"></span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-inner">
+        <h1 id="title">Kumaoni translator</h1>
+        <p>Speak or type in Hindi or English. Try the Kumaoni spoken around Almora.</p>
+      </div>
+    </section>
+    <div class="workspace">
+      <form id="translator">
+        <div class="panels">
+          <section class="panel input-panel">
+            <div class="panel-head">
+              <fieldset class="languages">
+                <legend class="sr-only">Input language</legend>
+                <label><input type="radio" name="language" value="hi" checked><span>Hindi</span></label>
+                <label><input type="radio" name="language" value="en"><span>English</span></label>
+              </fieldset>
+              <span id="count">0 / 280</span>
+            </div>
+            <label class="sr-only" for="source" id="source-label">Hindi text</label>
+            <textarea id="source" lang="hi" dir="auto" maxlength="280" rows="4" spellcheck="false" required>आज तो बहुत गर्मी है।</textarea>
+            <div id="bridge" class="bridge" hidden><div><span>Via Hindi</span><button class="text-button" type="button" id="edit-hindi">Edit in Hindi</button></div><p id="hindi-line" lang="hi"></p></div>
+            <div class="panel-foot"><button class="copy" type="button" id="mic" aria-pressed="false">Speak Hindi</button><button class="primary" type="submit" id="translate">Translate</button></div>
+            <p class="voice-note" id="mic-help" hidden>Microphone recording is unavailable in this browser. You can still type a line.</p>
+          </section>
+          <section class="panel output-panel" aria-labelledby="output-label">
+            <div class="panel-head"><h2 id="output-label">Kumaoni</h2><span lang="kfy">कुमाऊँनी</span></div>
+            <div id="result" class="result placeholder" aria-live="polite">Your translation will appear here.</div>
+            <div class="panel-foot"><span class="dialect" id="dialect">Almora dialect</span><button class="primary" id="listen" type="button" hidden>Listen</button><button class="copy" type="button" id="copy" hidden>Copy result</button></div>
+            <div id="playback" hidden><audio id="player" controls preload="none" aria-label="Spoken Kumaoni translation" hidden></audio><p class="voice-note">Hindi voice · approximate Kumaoni pronunciation</p></div>
+          </section>
+        </div>
+        <p role="status" id="status" class="status"></p>
+      </form>
+      <section class="examples" aria-labelledby="examples-label">
+        <h2 id="examples-label">Try a line</h2>
+        <div id="examples">
+          <button type="button" data-line="आज तो बहुत गर्मी है।" data-en="It's so hot today." lang="hi">आज तो बहुत गर्मी है।</button>
+          <button type="button" data-line="पानी की बोतल कहाँ रखी है?" data-en="Where is the water bottle?" lang="hi">पानी की बोतल कहाँ रखी है?</button>
+          <button type="button" data-line="चाय में चीनी मत डालना।" data-en="Don't add sugar to the tea." lang="hi">चाय में चीनी मत डालना।</button>
+          <button type="button" data-line="दादी, वही गाना फिर से गाओ।" data-en="Grandma, sing that song again." lang="hi">दादी, वही गाना फिर से गाओ।</button>
+          <button type="button" data-line="आज तो बहुत ठंड है।" data-en="It's so cold today." lang="hi">आज तो बहुत ठंड है।</button>
+          <button type="button" data-line="चाय में चीनी डालना।" data-en="Add sugar to the tea." lang="hi">चाय में चीनी डालना।</button>
+        </div>
+      </section>
+      <footer>
+        <p><strong>Built by Sambhav Jain.</strong></p>
+        <details><summary>About the models and photograph</summary>
+        <p>Ravindra Bisht’s model translates Hindi into Almora Kumaoni. English goes through Hindi first. The read-aloud uses a Hindi voice, so local pronunciation can differ.</p>
+        <p>Model by <a href="https://huggingface.co/Ravindra10/nllb-hindi-kumaoni">Ravindra Bisht</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+        <p>English input by <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-hi">Helsinki-NLP</a> · Dictation by <a href="https://github.com/openai/whisper">Whisper</a> · Read-aloud by <a href="https://huggingface.co/facebook/mms-tts-hin">Meta MMS Hindi</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)</p>
+        <p><a href="https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_Himalayas_from_Kausani,_Uttarakhand.jpg">Kausani panorama</a> by Gaurav Agrawal, cropped and resized · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+        </details>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

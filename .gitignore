@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+model/
+english-model/
+voice-model/
+*.safetensors
+*.pt
+*.bin
+.env
+.env.*
+.invite
+*.pem
+*.key
+OPERATIONS.md
